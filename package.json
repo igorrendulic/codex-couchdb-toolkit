@@ -1,0 +1,52 @@
+{
+  "name": "codex-couchdb-toolkit",
+  "version": "0.1.0",
+  "description": "A Codex plugin/skill for investigating CouchDB-backed application state using repo lookup code, read-first database access, and structured JSON outputs.",
+  "type": "module",
+  "bin": {
+    "couchdb-agent": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "install:local": "npm run build && node scripts/install-local.mjs",
+    "install:local:cli": "npm run build && node scripts/install-local.mjs --cli-only",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.5",
+    "commander": "^12.1.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/igorrendulic/codex-couchdb-toolkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/igorrendulic/codex-couchdb-toolkit/issues"
+  },
+  "homepage": "https://github.com/igorrendulic/codex-couchdb-toolkit#readme",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "couchdb",
+    "mcp",
+    "plugin",
+    "skill",
+    "database-investigation"
+  ],
+  "files": [
+    "dist",
+    ".codex-plugin",
+    ".mcp.json",
+    "skills"
+  ]
+}

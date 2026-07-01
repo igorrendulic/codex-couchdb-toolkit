@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "codex-couchdb-toolkit": {
+      "command": "node",
+      "args": ["./dist/cli.js", "mcp"]
+    }
+  }
+}

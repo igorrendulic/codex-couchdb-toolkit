@@ -1,0 +1,27 @@
+{
+  "name": "codex-couchdb-toolkit",
+  "version": "0.1.0",
+  "description": "Investigate CouchDB-backed application state using repo lookup code, read-first database access, and structured JSON outputs.",
+  "author": {
+    "name": "Igor Rendulic"
+  },
+  "homepage": "https://github.com/igorrendulic/codex-couchdb-toolkit#readme",
+  "repository": "https://github.com/igorrendulic/codex-couchdb-toolkit",
+  "license": "MIT",
+  "keywords": ["codex", "couchdb", "mcp", "plugin", "skill", "database-investigation"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Codex CouchDB Toolkit",
+    "shortDescription": "Investigate CouchDB state with repo-aware Codex workflows.",
+    "longDescription": "Bundles a read-only CouchDB MCP server and a Codex skill for combining database reads, repository lookup code, reusable investigation recipes, and structured JSON outputs.",
+    "developerName": "Igor Rendulic",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read"],
+    "defaultPrompt": [
+      "Use Codex CouchDB Toolkit to investigate a user across CouchDB and this repository.",
+      "Suggest saved CouchDB investigation recipes for this task."
+    ],
+    "brandColor": "#2563EB"
+  }
+}
