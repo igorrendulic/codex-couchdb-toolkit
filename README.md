@@ -129,6 +129,20 @@ npm test
 npm run build
 ```
 
+## Publish
+
+Publishing is handled by the GitHub release workflow when a version tag is pushed. Add an
+`NPM_TOKEN` repository secret with publish access, then create and push a tag that matches the
+package version:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The workflow runs typecheck, tests, build, `npm pack --dry-run`, and then publishes to npm with
+provenance.
+
 ## License
 
 MIT
