@@ -7,41 +7,28 @@ A Codex plugin/skill for investigating CouchDB-backed application state using yo
 - A `couchdb-agent` CLI for profile setup and local recipe management.
 - A stdio MCP server that exposes conservative, read-only CouchDB tools to Codex.
 - A Codex skill for combining CouchDB records with repository code inspection.
-- A local installer for using the toolkit without publishing to npm.
+- A local installer for development from a checkout.
 
 ## Requirements
 
 - Node.js 20 or newer.
 - npm.
-- Codex CLI, when using the MCP server or plugin locally.
+- Codex CLI, when using the MCP server or plugin.
 - macOS keychain access for stored CouchDB profile passwords.
 
-## Build
+## Installation
 
 ```bash
-npm install
-npm run build
+npm install -g codex-couchdb-toolkit
 ```
 
-## Install Locally
-
-Install the CLI, Codex MCP server, and local Codex plugin without publishing to npm:
+Register the MCP server with Codex using the installed `couchdb-agent` command:
 
 ```bash
-npm run install:local
+codex mcp add codex-couchdb-toolkit -- couchdb-agent mcp
 ```
 
-This builds the package, runs `npm link` for the `couchdb-agent` command, registers the MCP server
-with an absolute path to this checkout, and installs the plugin from the personal local marketplace.
-
-For narrower installs:
-
-```bash
-npm run install:local:cli
-node scripts/install-local.mjs --dry-run
-node scripts/install-local.mjs --skip-mcp
-node scripts/install-local.mjs --skip-plugin
-```
+The npm package is published at <https://www.npmjs.com/package/codex-couchdb-toolkit>.
 
 ## Configure A Profile
 
@@ -54,8 +41,6 @@ printf '%s' 'password' | couchdb-agent login \
 ```
 
 Secrets are stored in the macOS keychain. Non-secret profile metadata and recipe memory are stored in `~/.config/couchdb-agent/config.json`.
-
-From this repo without a global link, use `node dist/cli.js` in place of `couchdb-agent`.
 
 ## How To Use
 
@@ -111,9 +96,36 @@ couchdb-agent recipes save \
 Later, Codex can suggest matching recipes during investigations. Recipes should store only the
 workflow, not returned records, secrets, or payloads.
 
-## Codex MCP Config
+## Development
 
-After building, add the MCP server from this repo:
+```bash
+npm install
+npm run typecheck
+npm test
+npm run build
+```
+
+### Local Installation From A Checkout
+
+Install the CLI, Codex MCP server, and local Codex plugin from this checkout:
+
+```bash
+npm run install:local
+```
+
+This builds the package, runs `npm link` for the `couchdb-agent` command, registers the MCP server
+with an absolute path to this checkout, and installs the plugin from the personal local marketplace.
+
+For narrower local installs:
+
+```bash
+npm run install:local:cli
+node scripts/install-local.mjs --dry-run
+node scripts/install-local.mjs --skip-mcp
+node scripts/install-local.mjs --skip-plugin
+```
+
+To register the MCP server manually from a checkout instead of using the local installer:
 
 ```bash
 codex mcp add codex-couchdb-toolkit -- node "$(pwd)/dist/cli.js" mcp
@@ -121,19 +133,19 @@ codex mcp add codex-couchdb-toolkit -- node "$(pwd)/dist/cli.js" mcp
 
 The plugin skill lives at `skills/couchdb-investigate/SKILL.md`.
 
-## Development
-
-```bash
-npm run typecheck
-npm test
-npm run build
-```
-
 ## Publish
 
-Publishing is handled by the GitHub release workflow when a version tag is pushed. Add an
-`NPM_TOKEN` repository secret with publish access, then create and push a tag that matches the
-package version:
+Publishing is handled by the GitHub release workflow when a version tag is pushed. Configure npm
+Trusted Publishing for this package before pushing the tag:
+
+- Publisher: GitHub Actions
+- Organization or user: `igorrendulic`
+- Repository: `codex-couchdb-toolkit`
+- Workflow filename: `release.yml`
+- Allowed action: `npm publish`
+- Environment name: leave blank
+
+Then create and push a tag that matches the package version:
 
 ```bash
 git tag v0.1.0
@@ -141,7 +153,12 @@ git push origin v0.1.0
 ```
 
 The workflow runs typecheck, tests, build, `npm pack --dry-run`, and then publishes to npm with
-provenance.
+Trusted Publishing. npm automatically generates provenance for public packages published from
+public GitHub repositories.
+
+If npm does not let you configure Trusted Publishing before the package exists, publish the first
+version manually from a logged-in local npm account, then configure Trusted Publishing for later
+versions.
 
 ## License
 
