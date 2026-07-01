@@ -57,6 +57,60 @@ Secrets are stored in the macOS keychain. Non-secret profile metadata and recipe
 
 From this repo without a global link, use `node dist/cli.js` in place of `couchdb-agent`.
 
+## How To Use
+
+### 1. Confirm the CLI can reach CouchDB
+
+After login, run:
+
+```bash
+couchdb-agent profiles list
+couchdb-agent db-list
+```
+
+Both commands print JSON. `profiles list` shows the active profile. `db-list` proves the active
+profile can read from CouchDB.
+
+### 2. Start an investigation from Codex
+
+Open Codex in the application repository you want to investigate, then ask a normal question and
+mention CouchDB. For example:
+
+```text
+Use the CouchDB investigation skill. Find the user record for user id USER_ID,
+inspect this repo's lookup code, and explain what state the database currently has.
+Return structured JSON with evidence.
+```
+
+Useful prompt shape:
+
+```text
+Use CouchDB to investigate <thing I am debugging>.
+First inspect the repo code that creates or looks up this data.
+Then query CouchDB read-only and return JSON evidence.
+```
+
+Codex should use the `couchdb-investigate` skill and the `codex-couchdb-toolkit` MCP server. The
+toolkit is read-only: it can list databases, read documents, check document existence, run Mango
+find queries, query views, and make relative raw GET requests.
+
+### 3. Reuse investigation recipes
+
+If you repeat the same kind of lookup, save the pattern:
+
+```bash
+couchdb-agent recipes save \
+  --label "Find user by app id" \
+  --description "Inspect user id lookup code, then query the user database by derived CouchDB id." \
+  --database users \
+  --code-anchor src/path/to/lookup.ts \
+  --step "Find the code path that derives the CouchDB document id" \
+  --step "Check the expected document with doc_head_or_exists, then doc_get"
+```
+
+Later, Codex can suggest matching recipes during investigations. Recipes should store only the
+workflow, not returned records, secrets, or payloads.
+
 ## Codex MCP Config
 
 After building, add the MCP server from this repo:
